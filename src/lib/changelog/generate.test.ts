@@ -21,4 +21,14 @@ describe("generateChangelog", () => {
         "## 1.0.1\n\n### Bug Fixes\n\n- typo"
         );
     });
+    it("exibe todas as seções", () => {
+        const commits = [
+            parseCommit("feat: add login"),
+            parseCommit("docs: update README"),
+            parseCommit("fix: correct typo"),
+        ];
+        expect(generateChangelog(commits, "1.3.0")).toBe(
+            "## 1.3.0\n\n### Features\n\n- add login\n\n### Bug Fixes\n\n- correct typo\n\n### Other Changes\n\n- update README"
+        );
+    });
 });
